@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Academic Research Platform - Participant Survey</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        // Standardized Tailwind Configuration
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": {
+                            DEFAULT: "#1A237E",
+                            light: "#E8EAF6"
+                        },
+                        "accent": "#00B8D4",
+                        "bg-light": "#F8F9FA",
+                        "bg-dark": "#101622",
+                        "text-light": "#212529",
+                        "text-dark": "#F8F9FA",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1A2035",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#30363d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            /* Variables needed for solid header background and borders in external CSS */
+            --tw-colors-card-light: #ffffff;
+            --tw-colors-card-dark: #1A2035;
+            --tw-colors-gray-200: #e5e7eb;
+            --tw-colors-gray-800: #1f2937;
+        }
+    </style>
+</head>
+<body class="font-display bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark pt-[72px]">
+
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" id="consent-modal">
+        <div class="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-xl bg-card-light shadow-2xl dark:bg-card-dark">
+            <div class="border-b border-gray-200 p-6 dark:border-gray-700">
+                <h3 class="text-xl font-bold text-primary dark:text-text-dark">Informed Consent Form</h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Please read the following information carefully before proceeding.</p>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 text-sm text-gray-700 dark:text-gray-300" id="consent-content">
+                <div class="space-y-4">
+                    <p class="text-text-light dark:text-text-dark academic-paragraph !mt-0"><strong>Title of Research:</strong> The Relationship Between Computer Laboratory Usage and Preliminary and Midterm Performance in Selected Core BSIT Subjects at STI College Malolos with the Integration of a Web-Based Research and Visualization Tool</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Purpose of the Research:</strong> This study aims to determine the significant relationship between the frequency of computer laboratory usage and the academic performance (preliminary and midterm grades) of BSIT students at STI College Malolos. It also involves the development and integration of a web-based tool for research data visualization.</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Procedures:</strong> Your participation will involve completing an online survey that will take approximately 10-15 minutes. The survey will ask questions about your demographic profile, the frequency of your computer laboratory usage, and your experiences with the available resources.</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Voluntary Participation:</strong> Your participation in this study is completely voluntary. You may choose to stop participating at any time without any penalty or loss of benefits to which you are otherwise entitled.</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Confidentiality:</strong> All information you provide will be treated with strict confidentiality. Your name will not be linked to your responses. Data will be anonymized and aggregated for analysis. The research data will be stored securely and will only be accessible to the research team.</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Risks and Benefits:</strong> There are no foreseeable risks to participating in this study beyond those encountered in daily life. While you may not directly benefit from participating, your responses will contribute to a better understanding of the factors affecting student academic performance and may help improve educational resources at STI College Malolos.</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph"><strong>Contact Information:</strong> If you have any questions about this research, you may contact the lead researcher at [Researcher's Email/Contact Info].</p>
+                    <p class="text-text-light dark:text-text-dark academic-paragraph">By clicking the button below, you acknowledge that you have read and understood the information above, that you are at least 18 years old, and that you voluntarily agree to participate in this study.</p>
+                </div>
+            </div>
+            <div class="flex flex-shrink-0 items-center justify-end border-t border-gray-200 p-6 dark:border-gray-700">
+                <button class="btn-primary sm:w-auto" id="proceed-button">
+                    <span class="truncate">I Acknowledge and Proceed to Survey</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="app-header bg-card-header">
+                <div class="flex items-center gap-4 text-primary dark:text-accent">
+                    <div class="size-6 text-primary dark:text-accent">
+                        <span class="material-symbols-outlined text-2xl">science</span>
+                    </div>
+                    <h2 class="text-lg font-bold tracking-[-0.015em] text-text-light dark:text-text-dark">Academic Research Platform</h2>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <nav class="hidden sm:flex items-center gap-6">
+                        <a class="nav-link" href="Homepage.html">Home</a>
+                        <a class="nav-link active" href="Survey.html">Survey</a>
+                        <a class="nav-link" href="DataVisual.html">Dashboard</a>
+                        <a class="nav-link" href="TeamInfo.html">Team</a>
+                    </nav>
+                    
+                    <button class="flex items-center justify-center p-2 rounded-lg transition-colors text-text-light-secondary hover:bg-gray-200 dark:text-text-dark-secondary dark:hover:bg-gray-700" id="theme-toggle">
+                        <span class="material-symbols-outlined dark:hidden">light_mode</span>
+                        <span class="material-symbols-outlined hidden dark:inline">dark_mode</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="flex flex-1 justify-center py-5 sm:py-8 lg:py-12">
+                <div class="layout-content-container flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col gap-2">
+                        <h1 class="h1-page-title">Participant Survey</h1>
+                        <p class="text-gray-500 dark:text-gray-400 text-lg font-normal leading-normal academic-paragraph">The Relationship Between Computer Laboratory Usage and Academic Performance</p>
+                    </div>
+
+                    <div class="hidden" id="survey-container">
+                        <div class="content-card gap-6">
+                            <p class="text-gray-700 dark:text-gray-300 text-base font-normal leading-relaxed academic-paragraph !mt-0">Thank you for your consent. This survey will take approximately 10-15 minutes to complete. Please answer all questions to the best of your ability and click 'Submit' within the form below when you are finished.</p>
+                            <div class="flex flex-col">
+                                <div class="relative w-full overflow-hidden rounded-lg border border-gray-300 dark:border-gray-600">
+                                    <div class="aspect-[4/5] min-h-[700px]">
+                                        <iframe class="h-full w-full border-0" src="https://docs.google.com/forms/d/e/1FAIpQLScw_p_1234567890abcdefghijklmnopqrstuvwxyz/viewform?embedded=true" title="Embedded Google Form">Loading…</iframe>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-center text-sm text-gray-500 dark:text-gray-400 academic-paragraph">Upon submission, your responses will be recorded. Thank you for your valuable participation in this research.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Survey-specific JavaScript (Modal Logic)
+        const consentModal = document.getElementById('consent-modal');
+        const proceedButton = document.getElementById('proceed-button');
+        const surveyContainer = document.getElementById('survey-container');
+        
+        proceedButton.addEventListener('click', () => {
+            consentModal.style.display = 'none';
+            surveyContainer.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

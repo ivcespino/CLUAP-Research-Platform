@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Academic Research Platform</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        // Standardized Tailwind Configuration
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": {
+                            DEFAULT: "#1A237E",
+                            light: "#E8EAF6"
+                        },
+                        "accent": "#00B8D4",
+                        "bg-light": "#F8F9FA",
+                        "bg-dark": "#101622",
+                        "text-light": "#212529",
+                        "text-dark": "#F8F9FA",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1A2035",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#30363d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            /* Variables needed for solid header background and borders in external CSS */
+            --tw-colors-card-light: #ffffff;
+            --tw-colors-card-dark: #1A2035;
+            --tw-colors-gray-200: #e5e7eb;
+            --tw-colors-gray-800: #1f2937;
+        }
+    </style>
+</head>
+<body class="font-display bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark pt-[72px]">
+
+    <header class="app-header bg-card-header backdrop-blur-sm">
+        <div class="flex items-center gap-4 text-primary dark:text-accent">
+            <div class="size-6 text-primary dark:text-accent">
+                <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold tracking-[-0.015em] text-text-light dark:text-text-dark">Academic Research Platform</h2>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <nav class="hidden sm:flex items-center gap-6">
+                <a class="nav-link active" href="Homepage.html">Home</a>
+                <a class="nav-link" href="Survey.html">Survey</a>
+                <a class="nav-link" href="DataVisual.html">Dashboard</a>
+                <a class="nav-link" href="TeamInfo.html">Team</a>
+            </nav>
+            
+            <button class="flex items-center justify-center p-2 rounded-lg transition-colors text-text-light-secondary hover:bg-gray-200 dark:text-text-dark-secondary dark:hover:bg-gray-700" id="theme-toggle">
+                <span class="material-symbols-outlined dark:hidden">light_mode</span>
+                <span class="material-symbols-outlined hidden dark:inline">dark_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="relative w-full h-screen parallax flex items-center pt-[72px] -mt-[72px]" style='background-image: linear-gradient(rgba(16, 22, 34, 0.8) 0%, rgba(26, 35, 126, 0.8) 100%), url("Resources/background.jpg");'>
+        <div class="container mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div class="text-text-dark">
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight leading-tight text-text-dark">The Relationship Between Computer Laboratory Usage and Preliminary and Midterm Performance in Selected Core BSIT Subjects at STI College Malolos with the Integration of a Web-Based Research and Visualization Tool</h1>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a class="flex items-center justify-center gap-3 w-full sm:w-auto rounded-lg px-6 py-3 text-base font-bold transition-colors bg-black/20 backdrop-blur-sm hover:bg-black/30 text-text-dark" href="Survey.html">
+                        <span class="size-6 text-accent"> 
+                            <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"></path>
+                            </svg>
+                        </span>
+                        Survey
+                    </a>
+                    
+                    <a class="flex items-center justify-center gap-3 w-full sm:w-auto rounded-lg px-6 py-3 text-base font-bold transition-colors bg-black/20 backdrop-blur-sm hover:bg-black/30 text-text-dark" href="DataVisual.html">
+                        <span class="size-6 text-accent"> 
+                            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.5a9.5 9.5 0 1 0 0 19a9.5 9.5 0 0 0 0-19ZM12 20a8 8 0 1 1 0-16a8 8 0 0 1 0 16Zm-2-12a1 1 0 1 0-2 0v8a1 1 0 1 0 2 0V8Zm4 3a1 1 0 1 0-2 0v5a1 1 0 1 0 2 0v-5Zm4-1a1 1 0 1 0-2 0v6a1 1 0 1 0 2 0V10Z"></path>
+                            </svg>
+                        </span>
+                        Dashboard
+                    </a>
+                    
+                    <a class="flex items-center justify-center gap-3 w-full sm:w-auto rounded-lg px-6 py-3 text-base font-bold transition-colors bg-black/20 backdrop-blur-sm hover:bg-black/30 text-text-dark" href="TeamInfo.html">
+                        <span class="size-6 text-accent"> 
+                            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 11H8c-2.76 0-5 2.24-5 5v3h2v-3c0-1.65 1.35-3 3-3h8c1.65 0 3 1.35 3 3v3h2v-3c0-2.76-2.24-5-5-5ZM12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4a2 2 0 0 1 0-4Z"></path>
+                            </svg>
+                        </span>
+                        Team
+                    </a>
+                </div>
+            </div>
+            <div class="text-gray-200 backdrop-blur-sm bg-black/20 p-6 rounded-lg">
+                <p class="text-base md:text-lg academic-paragraph">This platform is an integral part of our academic research. Here, you will find detailed information about our study's objectives, methodology, and significance. Your participation begins with understanding the research context provided on this page, followed by an online survey to contribute valuable data to our findings.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-8 py-16">
+        <main class="homepage-layout">
+            <div class="space-y-12">
+                
+                <section class="scroll-mt-24" id="background">
+                    <h3 class="h3-section-title">Chapter I: Introduction & Background of the Study</h3>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">At STI College Malolos, computer laboratories play a central role in IT training— this is where lecture material becomes concrete, where students run code, configure networks, and practice the small but essential tasks they will repeat on the job. Local work shows that strong ICT integration is tied to better student outcomes (Escubido et al., 2025), while international studies point to the way access to electronic facilities and computing resources strengthens student competence in applied learning (Sharif-Nia et al., 2024).</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">When labs are scheduled, staffed, and kept in working order, they provide steady practice, on-the-spot troubleshooting, and supervised development of technical ability. Research on managed laboratory systems abroad reports measurable gains in applied competence (Farag, 2018), and local findings confirm that students with regular, guided access to computer laboratories perform better in programming and related technical tasks (Canoy et al., 2023).</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The impact of ICT laboratories on BSIT students has been the subject of ongoing research; however, much of the existing work has focused on general outcomes measured at the end of the term. What remains less examined is how academic performance shifts across the semester as laboratory exposure increases, particularly during the transition from Preliminary to midterm periods, when hands-on requirements typically become more consistent. This study will address that gap by examining the relationship between laboratory usage and academic performance across these two grading periods, allowing for a more precise understanding of how increased access to laboratory-based practice may correspond to changes in student performance within the BSIT program.</p>
+                </section>
+
+                <section class="scroll-mt-24" id="problem">
+                    <h3 class="h3-section-title">Statement of the Problem</h3>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">For BSIT students at STI College Malolos, the computer laboratory is more than just another classroom— it is often the primary place where they can put lecture concepts into practice, especially for those without personal devices capable of handling programming, database, or networking tasks. Because of this reliance on shared resources, the following questions arises and it is what this study seeks to answer:</p>
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">Central Question:</p>
+                    <p class="pl-4 text-base font-normal leading-relaxed academic-paragraph">Does computer laboratory usage— measured through attended laboratory hours per week and the percentage of hands-on activity during laboratory sessions— correspond to changes in academic performance between the Preliminary and midterm grading periods in selected BSIT core subjects at STI College Malolos?</p>
+
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">Subquestions:</p>
+                    <ul class="list-disc list-inside space-y-2 pl-4 mt-2">
+                        <li class="text-text-light dark:text-text-dark">What is the relationship between laboratory usage and Preliminary academic performance?</li>
+                        <li class="text-text-light dark:text-text-dark">What is the relationship between laboratory usage and midterm academic performance?</li>
+                        <li class="text-text-light dark:text-text-dark">Is increased laboratory usage associated with positive performance change between the Preliminary and midterm grading periods?</li>
+                    </ul>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The intent, then, is not simply to record the time students spend in the laboratory— it is to determine whether such engagement has a meaningful connection to academic improvement across the semester. By focusing on two distinct grading periods, this study seeks to clarify whether the laboratory setting functions as a space of active learning that supports measurable academic progress, or whether it mirrors differences that students already possess prior to entering the course.</p>
+                </section>
+
+                <section class="scroll-mt-24" id="objectives">
+                    <h3 class="h3-section-title">Research Objectives</h3>
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">General Objective:</p>
+                    <p class="pl-4 text-base font-normal leading-relaxed academic-paragraph">To examine the relationship between computer laboratory usage and changes in academic performance across the Preliminary and midterm grading periods in selected core BSIT subjects at STI College Malolos.</p>
+                    
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">Specific Objectives:</p>
+                    <ul class="list-disc list-inside space-y-2 pl-4 mt-2">
+                        <li class="text-text-light dark:text-text-dark">To measure the frequency and intensity of computer laboratory usage among BSIT students, in terms of laboratory hours attended per week and percentage of hands-on activity during laboratory sessions.</li>
+                        <li class="text-text-light dark:text-text-dark">To determine the relationship between computer laboratory usage and Preliminary academic performance.</li>
+                        <li class="text-text-light dark:text-text-dark">To determine the relationship between computer laboratory usage and midterm academic performance.</li>
+                        <li class="text-text-light dark:text-text-dark">To assess whether increased laboratory usage corresponds to positive performance change between the Preliminary and midterm grading periods, using a computed performance change score.</li>
+                        <li class="text-text-light dark:text-text-dark">To develop a web-based tool for survey distribution, data visualization, and dissemination of findings.</li>
+                    </ul>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Taken together, these objectives do more than list tasks— they make sure the study not only answers the research questions on paper but also turns those answers into something usable. The strength lies in that balance: the academic side, where laboratory use and student performance are connected through numbers, and the practical side, where the output becomes a tool that can carry the study’s relevance beyond the immediate research.</p>
+                </section>
+
+                <section class="scroll-mt-24" id="hypotheses">
+                    <h3 class="h3-section-title">Hypotheses</h3>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">
+                        <strong>Alternative Hypothesis (H₁):</strong> Higher laboratory usage is associated with a positive change in academic performance between the Preliminary and midterm grading periods. <br/>
+                        <strong>Alternative Hypothesis (H₂):</strong> Higher laboratory usage is positively associated with midterm academic performance.
+                    </p>
+                    <p class="mt-4 text-base font-normal leading-relaxed academic-paragraph">
+                        <strong>Null Hypothesis (H₀₁):</strong> Laboratory usage is not associated with a significant change in academic performance between the Preliminary and midterm grading periods. <br/>
+                        <strong>Null Hypothesis (H₀₂):</strong> Laboratory usage is not associated with midterm academic performance.
+                    </p>
+                </section>
+
+                <section class="scroll-mt-24" id="significance">
+                    <h3 class="h3-section-title">Significance of the Study</h3>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The significance of this study rests on its effort to draw a clear link between the use of computer laboratories and the academic development of BSIT students across the early and middle stages of the semester. Rather than looking only at final outcomes, the study examines how performance may shift as laboratory exposure increases, offering a clearer view of how applied practice supports classroom instruction. By addressing both day-to-day learning, the study becomes useful not only to those who directly learn and teach but also to those who manage, decide, and research.</p>
+                    
+                    <ul class="mt-4 space-y-3">
+                        <li class="text-text-light dark:text-text-dark"><strong>To Students.</strong> The study may help BSIT students understand how their use of laboratory time influences not only their grasp of course concepts but also how their performance changes over the semester. This knowledge can encourage students to make more intentional use of hands-on practice, particularly during periods when skill development is still forming.</li>
+                        <li class="text-text-light dark:text-text-dark"><strong>To Faculty and Instructors.</strong> Instructors may gain insight into how students respond to laboratory activities across different grading periods. Knowing when practical work contributes most to performance can support the design of laboratory exercises that are paced, scaffolded, and aligned with student learning needs.</li>
+                        <li class="text-text-light dark:text-text-dark"><strong>To Institutions.</strong> The findings may help the institution maintain and improve laboratory access and scheduling. Understanding how laboratory use influences performance over time can guide decisions on capacity, maintenance, and allocation of equipment, ensuring that learning environments remain supportive and effective.</li>
+                        <li class="text-text-light dark:text-text-dark"><strong>To Policymakers and Administrators.</strong> The results can be used by administrators to better schedule lab use and establish fair access policies. Well-structured materials and unambiguous rules guarantee that students can utilize the facilities to their full potential.</li>
+                        <li class="text-text-light dark:text-text-dark"><strong>To Future Researchers.</strong> This study lays the groundwork for future investigations into how laboratory exposure supports the development of technical skills throughout a semester. It makes room for additional research that can verify, improve, or broaden these conclusions in various settings.</li>
+                    </ul>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">In conclusion, the study matters on several levels— for students seeking to understand how laboratory experience contributes to their learning progress, for instructors designing lessons that benefit from hands-on practice, for institutions maintaining resources that shape daily learning, and for administrators planning equitable facility access. It also leaves room for future researchers to build on what has been started here, whether to test, challenge, or strengthen the claims. By carrying both the practical and academic sides, the study shows how computer laboratories are not just spaces for equipment, but important parts of how education is shaped and improved. By putting those two together, these points show that the study matters not only for everyday classroom needs but also for the wider understanding of how education continues to adjust in a digital setting.</p>
+                </section>
+
+                <section class="scroll-mt-24" id="scope">
+                    <h3 class="h3-section-title">Scope and Delimitation</h3>
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">Scope of the Study</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">This study centers on BSIT students of STI College Malolos who have available records for both their Preliminary and Midterm grades during the most recently completed academic term. All year levels are included as long as both grading period records are accessible, allowing the study to examine how computer laboratory usage relates to changes in academic performance across these periods.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The study focuses on core IT subjects that require the use of the computer laboratory, examining how laboratory usage— measured in terms of attended lab hours per week and the percentage of hands-on time— relates to academic performance from the Preliminary to the midterm period. The researchers use Slovin’s formula to determine a representative sample size of 145 respondents from a total population of 501 BSIT students, ensuring a 93% confidence level and 7% margin of error. Primary data will be gathered through a self-reported survey distributed via a web-based platform, which also organizes responses and prepares them for analysis. While the survey is the main instrument, the emphasis remains on identifying and interpreting the relationship between laboratory usage and academic performance.</p>
+
+                    <p class="mt-4 text-base font-bold leading-relaxed text-primary dark:text-text-dark">Delimitations of the Study</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">This study does not include BSIT students who do not have both Preliminary and Midterm grades available for the selected core IT subjects, since paired records are required to examine changes in performance across the term. Other indicators of academic performance— such as class participation, project quality, or internship outcomes— are outside the scope, as the study focuses only on Preliminary grades, Midterm grades, and the difference between them as the measure of performance change.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The study also excludes elective and general education subjects, as the emphasis remains on core IT courses. In addition, the data on laboratory usage will be limited to what students report through the survey— without the support of usage logs or direct observation— which may introduce inaccuracy or bias.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The coverage of the research is also restricted to a single academic term, which means the results cannot show patterns or changes that may happen over several terms or school years. Similarly, although these may also have an impact on grades, the study excludes elements like private tutoring, the use of devices outside of the lab, and individual study habits. Students from other programs are not included in the research because the focus is solely on BSIT students.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Last but not least, some academic outcomes that might otherwise paint a more complete picture are excluded, such as students who dropped classes, withdrew, or had incomplete grades. Due to these defined boundaries, the findings are limited to BSIT students enrolled in core IT subjects at STI College Malolos, and generalizations beyond this population are not intended.</p>
+                </section>
+
+                <section class="scroll-mt-24" id="terms">
+                    <h3 class="h3-section-title">Definition of Terms</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li class="text-text-light dark:text-text-dark academic-paragraph !mt-0"><strong>Academic Performance.</strong> Conceptually, academic performance is defined as the measurable outcomes of student learning that reflect knowledge, skills, and competencies gained during a course of study (York, Gibson, & Rankin, 2015). In this study, it is operationally represented through the students’ Preliminary Grades, Midterm Grades, and the resulting Performance Change Score, which together serve as indicators of learning achievement across the term.</li>
+                        <li class="text-text-light dark:text-text-dark academic-paragraph"><strong>Computer Laboratory.</strong> Conceptually, computer laboratories are structured environments equipped with computing resources designed to facilitate student learning, technology use, and skill development (Tao, 2009). Operationally, the term refers to the designated computer lab facilities at STI College Malolos where students perform coursework and practical activities.</li>
+                        <li class="text-text-light dark:text-text-dark academic-paragraph"><strong>Computer Laboratory Usage.</strong> Conceptually, laboratory usage involves the frequency, duration, and purpose for which students access computing facilities for academic, social, or personal tasks (Tao, 2009). In this study, it is operationalized as the number of hours students report attending labs weekly and the proportion of time spent on academic-related activities.</li>
+                        <li class="text-text-light dark:text-text-dark academic-paragraph"><strong>Self-Reported Data.</strong> Conceptually, self-reported data are measures collected directly from respondents based on their own perceptions or recollections, which may be subject to bias (Donaldson & Grant-Vallone, 2002). In this study, it operationally represents student-reported hours of lab use and subjective assessments of lab usefulness.</li>
+                        <li class="text-text-light dark:text-text-dark academic-paragraph"><strong>Information Technology (IT) / BSIT Students.</strong> Conceptually, IT students are learners engaged in formal training in computing, programming, and systems management, often preparing for professional roles in the IT field (Denning, 2001). Operationally, this term specifies the population of BSIT students enrolled at STI College Malolos, who serve as the respondents of this study.</li>
+                        <li class="text-text-light dark:text-text-dark academic-paragraph"><strong>Learning Environment.</strong> Conceptually, the learning environment encompasses the physical, psychological, and instructional conditions that influence student engagement and achievement (Closs, Mahat, & Imms, 2022). Operationally, it refers to the computer laboratory setting at STI College Malolos, where the availability of resources, support, and lab conditions shape the students’ academic experiences.</li>
+                    </ul>
+                </section>
+
+                <section class="scroll-mt-24" id="literature-review">
+                    <h3 class="h3-section-title">Chapter II: Related Literature</h3>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">This chapter presents the literature and studies that provide background for the present research, focusing on structured technology use, access to ICT resources, and digital skills development through laboratory practice. It brings together both foreign and local studies that discuss how technology integration, accessibility, and hands-on learning environments influence students’ academic performance, particularly in IT-related programs.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The purpose of this review is to organize existing knowledge relevant to the study, highlight the importance of computer-laboratory use in technical education, and identify gaps in previous research. By examining related works, this section aims to establish a solid foundation for understanding how access, structure, and laboratory engagement affect students’ learning outcomes.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Finally, this review connects these insights to the present study, which investigates how the frequency and intensity of computer-laboratory use relate to academic performance across the prelim and midterm grading periods for BSIT students at STI College Malolos, and whether patterns of laboratory engagement correspond to measurable shifts in performance during the term.</p>
+
+                    <p class="mt-8 text-xl font-bold leading-tight tracking-[-0.015em] text-primary dark:text-text-dark" id="related-literature">Review of Related Literature</p>
+
+                    <p class="mt-4 text-lg font-bold leading-normal text-accent">Theme 1: Structured Technology Use and Its Impact on Academic Performance</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The proper and organized way of using technology in computer laboratories is essential for improving learning for BSIT students. Students can focus, reduce stress, and apply theoretical concepts more successfully when laboratory activities are structured. When computer use is guided and properly controlled, it enhances focus, performance skills, and engagement— qualities that are critical for IT-related jobs where self-control and accuracy are needed.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">A foreign study by Limniou (2021) examined the relationship between digital device usage and academic performance. With the findings showing that students who used their devices properly and under guided academic purposes outperformed those with unrestricted usage. On a similar note, a foreign study by Carter et al. (2017) found that students who were permitted to use laptops during class performed worse on tests, showing that uncontrolled gadget use can lead to distractions and weaker learning outcomes.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Another foreign study by Farag (2018) who created a Computer Laboratory Teaching Management System as a part of another international study to enhance classroom involvement and monitoring. During any lab session, the system ability to monitor student activities resulted in increased engagement, improved focus, and enhanced teamwork. A local study by Canoy et al. (2023) investigated the impact of computer lab usage on student performance in a local research. The research demonstrated the beneficial effects of frequent, supervised lab sessions on learning, but inadequate equipment, difficult scheduling, and the requirement for teacher preparation.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">All four studies highlight the importance of structured and well-managed technology use in supporting student learning and performance. The foreign studies emphasize how control and guidance can enhance focus and engagement, while the local research points to real-world limitations in implementing these strategies. However, there is still limited evidence on how structured and guided computer-lab use directly affects students’ short-term academic performance, particularly within BSIT programs where laboratory work is central to learning.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">This study builds on those insights by examining how structured and guided use of computer laboratories— measured through attended lab hours and percentage of hands-on activity— relates to academic performance at two grading points (Preliminary and Midterm) and to the measured change between them.</p>
+
+                    <p class="mt-8 text-lg font-bold leading-normal text-accent">Theme 2: Access to ICT Resources and Learning Outcomes</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Access to ICT resources is of equal importance as studying concepts when it comes to BSIT Students, as it enables hands-on learning and practical application where they can practice programming, system configuration or any other technical skills in real time. In addition, it provides them with the opportunity to get familiar with the tools and equipment that is commonly used in IT-related careers. Moreover, fair access to these resources ensures that all learners have an equal opportunity to succeed in their studies and develop the essential skills they need in today’s digital world.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">According to a foreign study by Mohamed (2025), the availability and accessibility of ICT resources have a significant impact on students’ academic performance. The researchers suggested that ICT resources should not be limited only to laboratories but should also include ICT centers that allow students to train in contextual and technical skills.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">A local study conducted by Lorenzo (2016) stated that the iSchool Project implemented on Public High Schools in Tarlac are effective. However, they encountered some problems such as hardware failures, internet connection, limited access to the laboratory, and lack of maintenance of the equipment in the laboratory. This shows that while the project was a success, it would’ve been a lot better if the quality of the resources were better and if the teachers have the accessibility that they need in the ICT laboratories.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Another local study by Siega (2025) explored the relationship between technology usage and academic performance of computer engineering students at Makati Science Technological Institute of the Philippines. The findings revealed that the effective use of computer technology had a positive impact on students’ learning outcomes.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">A related local study by Escubido et al. (2025) examined the correlation between ICT integration in teaching and perceived student performance among BSIT students at St. Mary’s College of Bansalan. The results showed that when ICT tools are effectively embedded in instruction, students tend to perform better academically. However, the study also emphasized that persistent limitations in technological resources continue to affect student innovation and academic progress. Alongside that is the raising of the need for improved access and integration of ICT in higher education.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">All four studies highlight the importance of ICT resources and their relationship with academic achievement. Mohamed (2025) underscored the need to expand ICT accessibility beyond laboratories, while the local studies of Lorenzo (2016), Siega (2025), and Escubido et al. (2025) show that both access and effective use of ICT resources can significantly enhance learning outcomes.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">These studies identify the effect of availability and accessibility of ICT resources and how this correlates to a better academic performance. Together, these findings indicate that ICT resources play an important role in student learning and outcomes. By focusing on BSIT students at STI College Malolos, this research extends the discussion by measuring how access and frequency of computer-laboratory use relate to academic outcomes. It directly responds to the gap in prior studies by analyzing how often and how intensively students use ICT laboratories— and how these patterns correspond to their Preliminary and Midterm grades, as well as the change in performance between these periods.</p>
+                    
+                    <p class="mt-8 text-lg font-bold leading-normal text-accent">Theme 3: Digital Skills Development and Laboratory Practice</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The previous theme highlighted the importance of access; this one focuses on how BSIT students develop their digital skills through laboratory work. The laboratory serves as a space for them to engage in real tasks such as coding, system configuration, and troubleshooting. It becomes a space not only for practice but also for exploration and collaboration, allowing students to experience how theories operate in real applications.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">A foreign study by Vahid et al. (2023) examined how students’ time spent on programming practice influenced their academic performance in an introductory computer science course. The researchers observed that those who consistently engaged in coding activities tended to achieve higher grades compared to peers who practiced less. While the study was conducted in an online environment rather than a physical lab, it pointed out the same principle— regular engagement in technical exercises directly supports stronger learning outcomes.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">In another foreign study, Farag (2018) discussed how the structure and organization of computer laboratories contribute to student learning. Findings showed that a well-equipped and properly managed lab environment helps students become more confident in experimenting with tools and solving problems independently. Similarly, a local study by Cadiz-Gabejan and Takenaka (2021) explored how computer literacy affects students’ performance in lab-based courses. Results from the study found that students with higher initial computer literacy were more likely to benefit from hands-on lab work and perform better in both practical and theoretical components.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">All three studies agree that laboratory experiences significantly enhance both academic performance and technical ability. The foreign studies of Vahid et al. (2023) and Farag (2018) emphasize the importance of structured and sustained practice, while the local study of Cadiz-Gabejan and Takenaka (2021) highlights how individual computer literacy levels influence learning outcomes. However, further research is needed to explore how the frequency and nature of computer-laboratory activities influence students’ immediate academic performance in IT-focused programs.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Overall, these studies point to the importance of regular computer-lab work in strengthening both the academic and technical performance of BSIT students. In the context of STI College Malolos, this study builds on that idea by examining how frequent and active use of laboratory facilities relates to students’ grades in selected core IT subjects. Through observing patterns in laboratory participation, the study aims to give a clearer view of how continuous hands-on practice contributes to better understanding and overall performance in the program.</p>
+
+                    <p class="mt-8 text-xl font-bold leading-tight tracking-[-0.015em] text-primary dark:text-text-dark" id="synthesis-literature">Synthesis of Literature</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Looking across the reviewed literature, three main ideas come forward— the value of structure in using technology, the need for fair access to ICT resources, and the importance of continued laboratory engagement in shaping how BSIT students learn and perform. In the first theme, both Limniou (2021) and Carter et al. (2017) similarly raised attention to how guided and purposeful use of devices tends to improve focus and performance, while unregulated or excessive gadget use often results in distraction and lower academic outcomes. Alongside that, the studies of Farag (2018) and Canoy et al. (2023) showed that having an organized and well-managed laboratory system encourages students to take a more active role in class activities, yet both pointed out that issues such as limited equipment, scheduling conflicts, and lack of instructor readiness remains as a practical barriers. These studies together show that while structure and supervision in technology use bring clear advantages, their actual impact depends on how well schools can maintain the conditions that support them.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The second theme dealt with the question of access— how the presence or absence of ICT resources influences learning. Mohamed (2025), Lorenzo (2016), Siega (2025), and Escubido et al. (2025) each found that students perform better when the tools for learning are both reliable and within reach. From the reviewed studies, it shows that access to ICT resources often determines how well students can turn classroom lessons into usable skills. Yet, many institutions still struggle with uneven conditions— computers that fail too often, internet connections that break mid-task, and laboratories that students cannot always use when they need to. These problems make learning inconsistent, especially in schools that lack proper funding or maintenance. The studies point to a shared idea: technology can strengthen education, but only when the foundation supporting it is steady enough to hold that promise.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The third theme discussed how digital skills are cultivated through continuous and structured laboratory practice. Research by Vahid et al. (2023), Farag (2018), and Cadiz-Gabejan and Takenaka (2021) found that frequent hands-on experience improves both technical skills and academic understanding. Regular engagement in coding, troubleshooting, and practical tasks was shown to develop students’ confidence and problem-solving ability. Yet, while these studies confirmed the importance of consistent laboratory practice, few directly examined how the frequency and nature of computer-laboratory activities influence students’ immediate academic performance in IT-focused programs across distinct grading periods.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">In summary, the reviewed literature reveals a clear pattern: structured technology use, reliable ICT access, and sustained laboratory practice all contribute to academic improvement, but each faces limitations that prevent their full potential. Existing research has yet to directly examine how the frequency and depth of lab engagement correlate with measurable outcomes across grading periods. Addressing this gap, the present study at STI College Malolos examines the relationship between the frequency and extent of computer-laboratory use and student performance in core IT subjects— offering new insights into how structured and consistent laboratory engagement supports learning outcomes in higher education.</p>
+                    
+                    <p class="mt-8 text-xl font-bold leading-tight tracking-[-0.015em] text-primary dark:text-text-dark" id="theoretical-framework">Theoretical Framework</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Learning is never limited to memorization or passive listening; it also depends on the environment where students apply concepts and construct understanding through experience. For Information Technology students, this environment is often the computer laboratory— a space where theoretical instruction meets practical engagement. To explain how such a setting may influence student performance, this section outlines the theoretical foundation of the study, drawing on three key educational theories— Cognitive Load Theory, Constructivist Learning Theory, and Experiential Learning Theory. They do not stand alone but rather speak to different sides of the same problem— how students handle information, how they build knowledge, and how they learn from direct experience.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Cognitive Load Theory, first introduced by John Sweller in the late 1980s, posits that students have limited mental capacity at a given time, and the way lessons or tasks are presented can either help or overwhelm them (Sweller, 1988). The theory points out three kinds of load: intrinsic load that comes from the natural difficulty of the subject, extraneous load that comes from unnecessary distractions or poorly designed tasks, and germane load which refers to the effort that goes directly into building knowledge. If we think about this in relation to computer laboratories, the connection becomes clear— a laboratory that is missing software, slow to run, or poorly managed can add to the extraneous load, making students spend energy on problems unrelated to learning. On the other hand, a well-equipped and accessible laboratory allows more of that mental effort to go toward germane load, where practice and repetition strengthen understanding. In this way, the quality and availability of laboratory resources can determine whether students are set up for real learning or left wasting time and focus on avoidable issues. From a quantitative perspective, this theory supports the idea that the quality and functionality of computer laboratories can have a measurable impact on students’ performance, since reduced extraneous load allows more cognitive resources to be directed toward meaningful learning tasks.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">While Cognitive Load Theory focuses on the mental side of learning, Constructivist Learning Theory on the other hand brings in the idea that knowledge is something students build rather than something handed down to them. With Jean Piaget that spoke about how learners reorganize their mental structures as they try to make sense of the tasks in front of them (Piaget, 1972), while Lev Vygotsky emphasized the social dimension— how learners grow when they are guided by teachers or peers within what he called the zone of proximal development (Vygotsky, 1978). These ideas fit naturally into the laboratory setting, because it is in such spaces that students test out concepts, make mistakes, and also learn from one another. Programming with a classmate, receiving feedback from an instructor, or troubleshooting network problems all become part of how students construct knowledge. Without access to reliable labs, these opportunities shrink, and students are left with theory that is much harder to internalize. Constructivism therefore positions the laboratory not as an optional resource but as a primary space where learning takes root through activity, collaboration, and guided exploration (Powell & Kalina, 2009). From a quantitative perspective, this theory supports the idea that the quality and functionality of computer laboratories can have a measurable impact on students’ performance, since reduced extraneous load allows more cognitive resources to be directed toward meaningful learning tasks.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">The third perspective, Experiential Learning Theory from David Kolb, adds another layer by showing how learning unfolds in cycles. According to this model, students move from doing to reflecting, then to forming new ideas, and finally to trying those ideas out again— a cycle that repeats and deepens understanding each time (Kolb, 1984). In the case of IT education, the lab provides the ground for the first step, concrete experience, such as debugging a piece of code or configuring a network. Students then think back on what went wrong or what worked, connect these observations to abstract principles, and test the ideas again in the next task. It is this process of looping between theory and practice that makes skills stick. To which the laboratory, then, is not just a place with equipment but a structured environment where this cycle of experience and reflection can happen. Quantitatively, this view implies that consistent laboratory exposure provides more opportunities for experiential learning cycles, leading to improved skill mastery and academic results.</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">Looking at these theories provide the basis for understanding how laboratory conditions may influence academic outcomes in measurable ways. Cognitive Load Theory links laboratory quality to students’ cognitive efficiency; Constructivist Learning Theory associates laboratory-based collaboration with active engagement and understanding; and Experiential Learning Theory connects repeated laboratory practice with the internalization of skills. Through these theoretical lenses, the study predicts that effective and accessible computer laboratories contribute positively to students’ academic performance in Information Technology courses.</p>
+                    
+                    <p class="mt-8 text-xl font-bold leading-tight tracking-[-0.015em] text-primary dark:text-text-dark" id="summary-chapter-two">Summary of Chapter II</p>
+                    <p class="text-base font-normal leading-relaxed academic-paragraph">This chapter reviewed foreign and local studies on three linked issues— how structured technology use supports learning, how access to ICT resources shapes outcomes, and how repeated hands-on practice builds technical skill— and it framed those findings with cognitive-load, constructivist, and experiential perspectives. Overall, the literature shows that mere availability of equipment is not enough— students need guided, reliable access and sustained practice for measurable gains. At the same time, the review revealed a clear gap: few studies measure specific lab-usage patterns (hours per week; percentage of hands-on time) and relate those patterns to within-term changes in student performance. That gap justifies the present quantitative study’s focus on self-reported lab hours and hands-on time, measured against Prelim and Midterm grades and the computed performance change.</p>
+                </section>
+
+            </div>
+
+            <aside class="right-toc sticky top-[72px] h-[calc(100vh-120px)]">
+                <div class="p-6 rounded-lg bg-gray-50 dark:bg-card-dark border border-gray-200 dark:border-gray-800">
+                    <h3 class="text-lg font-bold leading-normal mb-4 text-primary dark:text-text-dark">On This Page</h3>
+                    <nav class="flex flex-col gap-1 text-sm overflow-y-auto" id="toc-nav">
+                        <p class="text-sm font-bold text-primary dark:text-text-dark mt-2">Chapter I: Introduction</p>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#background">
+                            <p class="font-medium">Background of the Study</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#problem">
+                            <p class="font-medium">Statement of the Problem</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#objectives">
+                            <p class="font-medium">Research Objectives</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#hypotheses">
+                            <p class="font-medium">Hypotheses</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#significance">
+                            <p class="font-medium">Significance of the Study</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#scope">
+                            <p class="font-medium">Scope and Delimitation</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#terms">
+                            <p class="font-medium">Definition of Terms</p>
+                        </a>
+
+                        <p class="text-sm font-bold text-primary dark:text-text-dark mt-4">Chapter II: Literature</p>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#related-literature">
+                            <p class="font-medium">Review of Literature</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#synthesis-literature">
+                            <p class="font-medium">Synthesis of Literature</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#theoretical-framework">
+                            <p class="font-medium">Theoretical Framework</p>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-primary-light/50 dark:hover:bg-gray-700 text-text-light dark:text-text-dark" href="#summary-chapter-two">
+                            <p class="font-medium">Summary of Chapter II</p>
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="scripts.js"></script>
+
+</body>
+</html>

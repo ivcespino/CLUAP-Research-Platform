@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Data Visualization Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script>
+        // Standardized Tailwind Configuration
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": {
+                            DEFAULT: "#1A237E",
+                            light: "#E8EAF6"
+                        },
+                        "accent": "#00B8D4",
+                        "bg-light": "#F8F9FA",
+                        "bg-dark": "#101622",
+                        "text-light": "#212529",
+                        "text-dark": "#F8F9FA",
+                        "text-light-secondary": "#64748b",
+                        "text-dark-secondary": "#94a3b8",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1A2035",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#30363d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            /* Variables needed for solid header background and borders in external CSS */
+            --tw-colors-card-light: #ffffff;
+            --tw-colors-card-dark: #1A2035;
+            --tw-colors-gray-200: #e5e7eb;
+            --tw-colors-gray-800: #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark font-display text-text-light dark:text-text-dark pt-[72px]">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="app-header bg-card-header">
+    <div class="flex items-center gap-4 text-primary dark:text-accent">
+        <div class="size-6 text-primary dark:text-accent">
+            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.5a9.5 9.5 0 1 0 0 19a9.5 9.5 0 0 0 0-19ZM12 20a8 8 0 1 1 0-16a8 8 0 0 1 0 16Zm-2-12a1 1 0 1 0-2 0v8a1 1 0 1 0 2 0V8Zm4 3a1 1 0 1 0-2 0v5a1 1 0 1 0 2 0v-5Zm4-1a1 1 0 1 0-2 0v6a1 1 0 1 0 2 0V10Z"></path>
+            </svg>
+        </div>
+        <h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">Academic Research Platform</h2>
+    </div>
+    
+    <div class="flex items-center gap-4">
+        <nav class="hidden sm:flex items-center gap-6">
+            <a class="nav-link" href="Homepage.html">Home</a>
+            <a class="nav-link" href="Survey.html">Survey</a>
+            <a class="nav-link active" href="DataVisual.html">Dashboard</a>
+            <a class="nav-link" href="TeamInfo.html">Team</a>
+        </nav>
+        
+        <button class="flex items-center justify-center p-2 rounded-lg transition-colors text-text-light-secondary hover:bg-gray-200 dark:text-text-dark-secondary dark:hover:bg-gray-700" id="theme-toggle">
+            <span class="material-symbols-outlined dark:hidden">light_mode</span>
+            <span class="material-symbols-outlined hidden dark:inline">dark_mode</span>
+        </button>
+    </div>
+</header>
+<main class="px-4 md:px-8 lg:px-10 flex-1 py-10 pt-[100px] -mt-[72px]">
+    <div class="layout-content-container flex flex-col max-w-7xl mx-auto flex-1">
+        <div class="flex flex-wrap justify-between gap-3 mb-8">
+            <h1 class="h1-page-title">Data Visualization Dashboard</h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                <div class="content-card gap-2">
+                    <h3 class="h3-section-title border-none !pb-0 !text-xl !font-bold">Preliminary Grade vs. Midterm Grade Distribution by Lab Usage Group</h3>
+                    <div class="min-h-[280px] w-full pt-4">
+                        <canvas id="groupedBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="content-card gap-2">
+                    <h3 class="h3-section-title border-none !pb-0 !text-xl !font-bold">Weekly Lab Hours vs. Performance Change Score</h3>
+                    <p class="text-base font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary academic-paragraph">Performance Change Score = Midterm Grade - Preliminary Grade</p>
+                    <div class="min-h-[280px] w-full pt-4">
+                        <canvas id="scatterPlot"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-1 flex flex-col gap-6">
+                <div class="content-card overflow-hidden !p-0">
+                    <div class="p-6">
+                        <h3 class="h3-section-title border-none !pb-0 !text-xl !font-bold">Descriptive Statistics</h3>
+                        <p class="text-base font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary academic-paragraph !mt-0">Key metrics from the sample data.</p>
+                    </div>
+                    <div class="px-6 grid grid-cols-[auto_1fr] gap-x-6">
+                        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-border-light dark:border-t-border-dark py-4">
+                            <p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Mean (Midterm)</p>
+                            <p class="text-right text-base font-medium leading-normal text-text-light dark:text-text-dark" id="stat-mean">--</p>
+                        </div>
+                        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-border-light dark:border-t-border-dark py-4">
+                            <p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Median (Midterm)</p>
+                            <p class="text-right text-base font-medium leading-normal text-text-light dark:text-text-dark" id="stat-median">--</p>
+                        </div>
+                        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-border-light dark:border-t-border-dark py-4">
+                            <p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Sample Size</p>
+                            <p class="text-right text-base font-medium leading-normal text-text-light dark:text-text-dark" id="stat-sample-size">--</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card !gap-6">
+                    <h3 class="h3-section-title border-none !pb-0 !text-xl !font-bold">Data Export</h3>
+                    <p class="text-base font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary academic-paragraph !mt-0 mb-6">Download the complete raw dataset for offline analysis.</p>
+                    <button class="btn-primary !w-full !text-base" id="exportCsvButton">
+                        <span class="material-symbols-outlined">download</span>
+                        <span>Export Raw Data (CSV)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</div>
+</div>
+<script src="scripts.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- Sample Data (Placeholder for API call) ---
+        const sampleJsonData = [
+            {"student_id": "S001", "lab_usage_group": "High", "weekly_lab_hours": 8, "prelim_grade": 88, "midterm_grade": 92},
+            {"student_id": "S002", "lab_usage_group": "Low", "weekly_lab_hours": 1, "prelim_grade": 75, "midterm_grade": 76},
+            {"student_id": "S003", "lab_usage_group": "Medium", "weekly_lab_hours": 4, "prelim_grade": 82, "midterm_grade": 85},
+            {"student_id": "S004", "lab_usage_group": "High", "weekly_lab_hours": 9, "prelim_grade": 90, "midterm_grade": 94},
+            {"student_id": "S005", "lab_usage_group": "Low", "weekly_lab_hours": 2, "prelim_grade": 78, "midterm_grade": 77},
+            {"student_id": "S006", "lab_usage_group": "Medium", "weekly_lab_hours": 5, "prelim_grade": 85, "midterm_grade": 88},
+            {"student_id": "S007", "lab_usage_group": "High", "weekly_lab_hours": 7, "prelim_grade": 86, "midterm_grade": 91},
+            {"student_id": "S008", "lab_usage_group": "Low", "weekly_lab_hours": 0.5, "prelim_grade": 72, "midterm_grade": 70},
+            {"student_id": "S009", "lab_usage_group": "Medium", "weekly_lab_hours": 3.5, "prelim_grade": 80, "midterm_grade": 84},
+            {"student_id": "S010", "lab_usage_group": "High", "weekly_lab_hours": 10, "prelim_grade": 92, "midterm_grade": 95},
+        ];
+        
+        let groupedBarChart, scatterPlot;
+        const accentColor = '#00B8D4';
+        const primaryColor = '#1A237E';
+
+        // Function to create and update charts based on theme
+        function createCharts(isDarkMode) {
+            const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+            const textColor = isDarkMode ? '#F8F9FA' : '#212529';
+
+            // --- Grouped Bar Chart ---
+            const barCtx = document.getElementById('groupedBarChart').getContext('2d');
+            const labUsageGroups = ['Low', 'Medium', 'High'];
+            
+            const getAverageGrades = (gradeKey) => labUsageGroups.map(group => {
+                const filtered = sampleJsonData.filter(d => d.lab_usage_group === group);
+                return filtered.length > 0 ? filtered.reduce((acc, curr) => acc + curr[gradeKey], 0) / filtered.length : 0;
+            });
+            
+            const prelimGrades = getAverageGrades('prelim_grade');
+            const midtermGrades = getAverageGrades('midterm_grade');
+
+            if(groupedBarChart) groupedBarChart.destroy();
+            groupedBarChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: labUsageGroups,
+                    datasets: [{
+                        label: 'Preliminary Grade',
+                        data: prelimGrades,
+                        backgroundColor: isDarkMode ? accentColor + 'AA' : accentColor + '50',
+                        borderColor: accentColor,
+                        borderWidth: 1
+                    }, {
+                        label: 'Midterm Grade',
+                        data: midtermGrades,
+                        backgroundColor: isDarkMode ? primaryColor + '99' : primaryColor + '70',
+                        borderColor: primaryColor,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, min: 65, max: 100, grid: { color: gridColor }, ticks: { color: textColor } },
+                        x: { grid: { color: gridColor }, ticks: { color: textColor } }
+                    },
+                    plugins: { legend: { labels: { color: textColor } } }
+                }
+            });
+
+            // --- Scatter Plot ---
+            const scatterCtx = document.getElementById('scatterPlot').getContext('2d');
+            const scatterData = sampleJsonData.map(d => ({
+                x: d.weekly_lab_hours,
+                y: d.midterm_grade - d.prelim_grade,
+            }));
+            
+            if(scatterPlot) scatterPlot.destroy();
+            scatterPlot = new Chart(scatterCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Performance Change',
+                        data: scatterData,
+                        backgroundColor: accentColor,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            title: { display: true, text: 'Performance Change (Points)', color: textColor }, 
+                            grid: { color: gridColor }, 
+                            ticks: { color: textColor } 
+                        },
+                        x: { 
+                            title: { display: true, text: 'Weekly Lab Hours', color: textColor }, 
+                            grid: { color: gridColor }, 
+                            ticks: { color: textColor } 
+                        }
+                    },
+                    plugins: { legend: { labels: { color: textColor } } }
+                }
+            });
+        }
+        
+        function fetchDataAndUpdateCharts() {
+            const grades = sampleJsonData.map(d => d.midterm_grade);
+            const sum = grades.reduce((a, b) => a + b, 0);
+            const mean = (sum / grades.length) || 0;
+            const sortedGrades = [...grades].sort((a, b) => a - b);
+            const mid = Math.floor(sortedGrades.length / 2);
+            const median = sortedGrades.length % 2 !== 0 ? sortedGrades[mid] : (sortedGrades[mid - 1] + sortedGrades[mid]) / 2;
+            const sampleSize = sampleJsonData.length;
+
+            document.getElementById('stat-mean').textContent = mean.toFixed(1);
+            document.getElementById('stat-median').textContent = median.toFixed(1);
+            document.getElementById('stat-sample-size').textContent = sampleSize;
+
+            createCharts(document.documentElement.classList.contains('dark'));
+        }
+
+        function exportToCsv(filename, rows) {
+            const processRow = row => Object.keys(rows[0]).map(header => {
+                const val = row[header];
+                const finalVal = (val === null || val === undefined) ? '' : String(val);
+                return `"${finalVal.replace(/"/g, '""')}"`;
+            }).join(',');
+
+            const headers = Object.keys(rows[0]);
+            const csvContent = [headers.join(','), ...rows.map(row => processRow(row))].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            if (link.download !== undefined) {
+                const url = URL.createObjectURL(blob);
+                link.setAttribute("href", url);
+                link.setAttribute("download", filename);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        document.getElementById('exportCsvButton').addEventListener('click', () => {
+            exportToCsv('research_data.csv', sampleJsonData);
+        });
+
+        document.documentElement.addEventListener('themeChange', (e) => {
+            createCharts(e.detail.isDark);
+        });
+        
+        fetchDataAndUpdateCharts();
+    });
+</script>
+
+</body>
+</html>
